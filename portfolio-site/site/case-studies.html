@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-type="service">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Studies — Juan Suazo</title>
+  <meta name="description" content="Three anonymized case studies: a 32% platform spend reduction, self-serve analytics for 50+ stakeholders, and an enterprise GenAI readiness blueprint.">
+  <meta property="og:title" content="Case Studies — Juan Suazo">
+  <meta property="og:description" content="Three anonymized case studies: a 32% platform spend reduction, self-serve analytics for 50+ stakeholders, and an enterprise GenAI readiness blueprint.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Juan Suazo — Data Strategist and Solutions Architect">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Case Studies — Juan Suazo">
+  <meta name="twitter:description" content="Three anonymized case studies: a 32% platform spend reduction, self-serve analytics for 50+ stakeholders, and an enterprise GenAI readiness blueprint.">
+  <meta name="twitter:image" content="assets/og-card.png">
+  <meta name="theme-color" content="#EEECE6">
+  <meta name="page-type" content="service">
+  <meta name="site-kind" content="other">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Schibsted+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="js/vendor/lenis.css">
+  <link rel="stylesheet" href="css/global.css">
+  <script>
+    /* js class; pick the language before first paint (saved choice, else the
+       browser's), and hide the page for that instant so English never flashes. */
+    (function (d) {
+      d.classList.add('js');
+      var l; try { l = localStorage.getItem('lang'); } catch (e) {}
+      if (!l) l = /^es\b/i.test(navigator.language || '') ? 'es' : 'en';
+      window.__lang = l;
+      if (l !== 'en') { d.classList.add('lang-pending'); setTimeout(function () { d.classList.remove('lang-pending'); }, 1500); }
+    })(document.documentElement);
+  </script>
+  <script src="js/i18n/es.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+</head>
+<body data-snap>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <nav class="nav" id="site-nav" aria-label="Site navigation">
+    <span class="nav__glare" aria-hidden="true"></span>
+    <div class="wrap nav__inner">
+      <a href="index.html" class="nav__brand brand" aria-label="Juan Suazo — home">
+        <span class="nav__mark" aria-hidden="true"></span>
+        <span class="brand__name">Juan <em>Suazo</em></span>
+      </a>
+      <div class="nav__links">
+        <a href="index.html">Home</a>
+        <a href="case-studies.html" aria-current="page">Decks</a>
+        <a href="services.html">Services</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <a href="https://calendar.app.google/tgTKHhjmifAGKnSY6" class="btn btn--primary btn--sm nav__cta" target="_blank" rel="noopener" data-book>
+        Book intro <span class="btn__arrow" aria-hidden="true">↗</span><span class="visually-hidden"> (opens Google Calendar in a new tab)</span>
+      </a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" class="lang__opt" data-lang="en" aria-pressed="true" aria-label="English" translate="no">EN</button>
+        <button type="button" class="lang__opt" data-lang="es" aria-pressed="false" aria-label="Español" translate="no">ES</button>
+      </div>
+      <button class="nav__toggle" aria-controls="nav-panel" aria-expanded="false" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="nav__panel" id="nav-panel" role="dialog" aria-modal="true" aria-label="Navigation">
+    <a href="index.html">Home</a>
+    <a href="case-studies.html" aria-current="page">Decks</a>
+    <a href="services.html">Services</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="https://calendar.app.google/tgTKHhjmifAGKnSY6" class="btn btn--primary" target="_blank" rel="noopener" data-book>
+      Book a 30-min intro <span class="btn__arrow" aria-hidden="true">↗</span><span class="visually-hidden"> (opens Google Calendar in a new tab)</span>
+    </a>
+    <div class="lang nav__panel-lang" role="group" aria-label="Language">
+      <button type="button" class="lang__opt" data-lang="en" aria-pressed="true" aria-label="English" translate="no">EN</button>
+      <button type="button" class="lang__opt" data-lang="es" aria-pressed="false" aria-label="Español" translate="no">ES</button>
+    </div>
+  </div>
+
+  <nav class="rail" aria-label="Page sections">
+    <span class="rail__track" aria-hidden="true"><span class="rail__fill"></span></span>
+    <ol>
+      <li><a href="#top" data-rail="top"><span class="rail__label"><em>01</em>Overview</span><span class="rail__node" aria-hidden="true"></span></a></li>
+      <li><a href="#decks" data-rail="decks"><span class="rail__label"><em>02</em>The decks</span><span class="rail__node" aria-hidden="true"></span></a></li>
+      <li><a href="#next" data-rail="next"><span class="rail__label"><em>03</em>Contact</span><span class="rail__node" aria-hidden="true"></span></a></li>
+    </ol>
+  </nav>
+
+  <!-- Panels as on home: overview, the three decks in one screen, next. -->
+  <main id="main" class="panels" tabindex="-1">
+
+    <section id="top" class="panel" aria-labelledby="page-heading">
+      <div class="panel__inner wrap">
+        <header class="panel__head" data-enter="0">
+          <span class="panel__count">01</span>
+        </header>
+        <div class="split">
+          <div class="split__words">
+            <p class="hero__role" data-enter="1">Problem · options · decision</p>
+            <h1 class="hero__h1" id="page-heading" data-enter="1">Three problems. <em>Three sign-offs.</em></h1>
+            <p class="hero__sub" data-enter="2">What broke, what we weighed, what leadership approved.</p>
+            <div class="hero__ctas" data-enter="3">
+              <a href="#decks" class="btn btn--primary">Open the decks <span class="btn__arrow" aria-hidden="true">→</span></a>
+              <a href="https://calendar.app.google/tgTKHhjmifAGKnSY6" class="btn btn--secondary" target="_blank" rel="noopener" data-book>Book a 30-min intro <span class="btn__arrow" aria-hidden="true">↗</span><span class="visually-hidden"> (opens Google Calendar in a new tab)</span></a>
+            </div>
+            <p class="sub-note" data-enter="4"><strong>Figures:</strong> anonymized and representative. Specifics under NDA, in conversation.</p>
+          </div>
+          <div class="split__visual" data-enter="3">
+            <ul class="hero__proof hero__proof--stack" aria-label="Headline results">
+              <li><span class="hero__proof-value">32%</span><span class="hero__proof-label">platform spend cut, zero launches slipped</span></li>
+              <li><span class="hero__proof-value">80%</span><span class="hero__proof-label">fewer analyst tickets</span></li>
+              <li><span class="hero__proof-value">6 wk</span><span class="hero__proof-label">gated GenAI pilot, funded</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="decks" class="panel panel--decks" aria-label="Case study decks">
+      <div class="panel__inner wrap" data-deck-host>
+        <header class="panel__head">
+          <span class="panel__count">02</span>
+        </header>
+        <div>
+          <div class="case-tabs">
+            <a href="index.html" class="case-tabs__back"><span aria-hidden="true">←</span> Portfolio</a>
+            <div class="case-tabs__list" role="tablist" aria-label="Case studies"><button class="case-tab" role="tab" id="case-tab-0" aria-controls="case-deck-0" aria-selected="true" data-id="cost"><em>01</em>Cost optimization</button><button class="case-tab" role="tab" id="case-tab-1" aria-controls="case-deck-1" aria-selected="false" data-id="analytics"><em>02</em>Self-serve analytics</button><button class="case-tab" role="tab" id="case-tab-2" aria-controls="case-deck-2" aria-selected="false" data-id="genai"><em>03</em>GenAI readiness</button></div>
+          </div>
+          <div class="case-stage">
+          <div class="case-side">
+            <h2 id="case-h-0">Spend −32%. Zero launches slipped.</h2>
+            <p>Spend kept climbing. Every launch ran on the same pipelines.</p>
+            <ul class="ledger"><li><strong>Problem</strong>79% of spend: full refreshes, idle compute, dead tables.</li><li><strong>Move</strong>Killed the migration. Incremental loads, right-sizing, TTLs.</li><li><strong>Result</strong>−32% run-rate. Paid back in under 4 months.</li></ul>
+          </div>
+          <div class="case-side" hidden>
+            <h2 id="case-h-1">50+ stakeholders, no analyst queue.</h2>
+            <p>Two analysts. Every question. Three numbers for one metric.</p>
+            <ul class="ledger"><li><strong>Problem</strong>5-day queue per question. Dashboards nobody trusted.</li><li><strong>Move</strong>12 interviews, then one governed path. Every metric, one owner.</li><li><strong>Result</strong>−80% ad-hoc requests. One number per metric.</li></ul>
+          </div>
+          <div class="case-side" hidden>
+            <h2 id="case-h-2">GenAI: from demo to governed production.</h2>
+            <p>The demo worked. The data estate wasn’t ready.</p>
+            <ul class="ledger"><li><strong>Problem</strong>Scattered knowledge. No access model. Quality by anecdote.</li><li><strong>Move</strong>Governed RAG blueprint. Crawl-walk-run, gated by evals.</li><li><strong>Result</strong>Funded 6-week pilot. Go / no-go before customers.</li></ul>
+          </div>
+            <div class="deck-stage" tabindex="0" aria-roledescription="presentation" aria-label="Case study slides. Use the left and right arrow keys to change slide.">
+              <div class="deck-stage__screen">
+              <div class="deck-group" role="tabpanel" id="case-deck-0" aria-labelledby="case-tab-0"><div class="slide slide--cover" aria-roledescription="slide" aria-label="1 of 5"><header class="slide__head"><span class="slide__kicker">Case 01 · Cost</span><span class="slide__num">01 / 05</span></header><div class="slide__cover"><p class="slide__hero"><strong>−32%</strong><span>platform spend</span></p><div class="slide__title-block"><h3 class="slide__h1">Spend cut by a third. <br><em>Zero launches slipped.</em></h3><p class="slide__sub">No migration. No new tooling. Payback under 4 months.</p></div></div><footer class="slide__foot"><span>Anonymized · representative figures</span><span class="slide__mark" aria-hidden="true"></span></footer></div><div class="slide slide--bars" aria-roledescription="slide" aria-label="2 of 5"><header class="slide__head"><span class="slide__kicker">The problem</span><span class="slide__num">02 / 05</span></header><h3 class="slide__h2"><em>79%</em> of spend bought nothing.</h3><div class="slide__split"><div class="slide__bars"><span class="slide__unit">% of monthly platform spend</span><div class="sbar sbar--hot"><span class="sbar__label">Full-refresh jobs</span><span class="sbar__track"><span class="sbar__fill" style="--w:100.0%"></span></span><span class="sbar__value">34%</span></div><div class="sbar sbar--hot"><span class="sbar__label">Idle compute</span><span class="sbar__track"><span class="sbar__fill" style="--w:79.4%"></span></span><span class="sbar__value">27%</span></div><div class="sbar sbar--hot"><span class="sbar__label">Unqueried tables</span><span class="sbar__track"><span class="sbar__fill" style="--w:52.9%"></span></span><span class="sbar__value">18%</span></div><div class="sbar sbar--base"><span class="sbar__label">Core product</span><span class="sbar__track"><span class="sbar__fill" style="--w:61.8%"></span></span><span class="sbar__value">21%</span></div></div><p class="slide__callout"><strong>79%</strong><span>waste across three line items</span></p></div><footer class="slide__foot"><span>Anonymized · representative figures</span><span class="slide__mark" aria-hidden="true"></span></footer></div><div class="slide slide--matrix" aria-roledescription="slide" aria-label="3 of 5"><header class="slide__head"><span class="slide__kicker">Options</span><span class="slide__num">03 / 05</span></header><h3 class="slide__h2">Skip the migration. <br><em>Fix the jobs.</em></h3><table class="slide__matrix"><thead><tr><th></th><th scope="col">Savings</th><th scope="col">Risk</th><th scope="col">Time</th><th scope="col">Effort</th></tr></thead><tbody><tr><th scope="row">Migrate platform</th><td>High</td><td>High</td><td>9–12 mo</td><td>XL</td></tr><tr><th scope="row">FinOps tooling</th><td>Low</td><td>Low</td><td>1 mo</td><td>S</td></tr><tr class="is-pick"><th scope="row">Incremental + right-size + TTLs<em class="slide__tag">Pick</em></th><td>High</td><td>Low</td><td>3 mo</td><td>M</td></tr></tbody></table><footer class="slide__foot"><span>Anonymized · representative figures</span><span class="slide__mark" aria-hidden="true"></span></footer></div><div class="slide slide--stats" aria-roledescription="slide" aria-label="4 of 5"><header class="slide__head"><span class="slide__kicker">ROI</span><span class="slide__num">04 / 05</span></header><h3 class="slide__h2">Paid back in <br><em>under 4 months.</em></h3><div class="slide__stats"><div class="slide__stat"><strong>32%</strong><span>run-rate cut</span></div><div class="slide__stat"><strong>&lt;4 mo</strong><span>payback</span></div><div class="slide__stat"><strong>0</strong><span>launches delayed</span></div></div><footer class="slide__foot"><span>Anonymized · representative figures</span><span class="slide__mark" aria-hidden="true"></span></footer></div><div class="slide slide--decision" aria-roledescription="slide" aria-label="5 of 5"><header class="slide__head"><span class="slide__kicker">Approved</span><span class="slide__num">05 / 05</span></header><h3 class="slide__h2">Approved: <br><em>2 engineers, 1 quarter.</em></h3><div class="slide__decision"><blockquote>“Fund the incremental path now. Revisit migration only if growth beats plan.”</blockquote><ul><li>Monthly review with Finance</li><li>Guardrail: no SLA regressions</li></ul></div><footer class="slide__foot"><span>Anonymized · representative figures</span><span class="slide__mark" aria-hidden="true"></span></footer></div></div>
+              <div class="deck-group" role="tabpanel" id="case-deck-1" aria-labelledby="case-tab-1" hidden><div class="slide slide--cover" aria-roledescription="slide" aria-label="1 of 5"><header class="slide__head"><span class="slide__kicker">Case 02 · Analytics</span><span class="slide__num">01 / 05</span></header><div class="slide__cover"><p class="slide__hero"><strong>−80%</strong><span>ad-hoc requests</span></p><div class="slide__title-block"><h3 class="slide__h1">50+ stakeholders <br><em>answer their own questions.</em></h3><p class="slide__sub">From a 5-day analyst queue to one trusted number per metric.</p></div></div><footer class="slide__foot"><span>Anonymized · representative figures</span><span class="slide__mark" aria-hidden="true"></span></footer></div><div class="slide slide--stats" aria-roledescription="slide" aria-label="2 of 5"><header class="slide__head"><span class="slide__kicker">12 interviews</span><span class="slide__num">02 / 05</span></header><h3 class="slide__h2">The bottleneck was <br><em>definitions, not access.</em></h3><div class="slide__stats"><div class="slide__stat"><strong>4</strong><span>definitions of “active user”</span></div><div class="slide__stat"><strong>5 days</strong><span>wait per request</span></div><div class="slide__stat"><strong>60%</strong><span>analyst time on 10 repeat questions</span></div></div><footer class="slide__foot"><span>Anonymized · representative figures</span><span class="slide__mark" aria-hidden="true"></span></footer></div><div class="slide slide--flow" aria-roledescription="slide" aria-label="3 of 5"><header class="slide__head"><span class="slide__kicker">Architecture</span><span class="slide__num">03 / 05</span></header><h3 class="slide__h2">One governed path, <br><em>raw to decision.</em></h3><ol class="slide__flow"><li><strong>Sources</strong><span>Events · CRM · billing</span></li><li><strong>Model</strong><span>Tested, documented</span></li><li><strong>Metrics</strong><span>One definition, one owner</span></li><li><strong>Self-serve</strong><span>Dashboards · SQL</span></li></ol><footer class="slide__foot"><span>Anonymized · representative figures</span><span class="slide__mark" aria-hidden="true"></span></footer></div><div class="slide slide--matrix" aria-roledescription="slide" aria-label="4 of 5"><header class="slide__head"><span class="slide__kicker">Governance</span><span class="slide__num">04 / 05</span></header><h3 class="slide__h2">One metric. <br><em>One owner.</em></h3><table class="slide__matrix"><thead><tr><th></th><th scope="col">Definition</th><th scope="col">Owner</th><th scope="col">Refresh</th></tr></thead><tbody><tr class="is-pick"><th scope="row">Active user<em class="slide__tag">Pick</em></th><td>≥1 core action / 28d</td><td>Product</td><td>Daily</td></tr><tr><th scope="row">Net revenue</th><td>Billed − refunds</td><td>Finance</td><td>Daily</td></tr><tr><th scope="row">Activation</th><td>Setup done ≤ 7d</td><td>Growth</td><td>Hourly</td></tr></tbody></table><footer class="slide__foot"><span>Anonymized · representative figures</span><span class="slide__mark" aria-hidden="true"></span></footer></div><div class="slide slide--stats" aria-roledescription="slide" aria-label="5 of 5"><header class="slide__head"><span class="slide__kicker">Impact · 2 quarters</span><span class="slide__num">05 / 05</span></header><h3 class="slide__h2">Two quarters later: <br><em>the queue is gone.</em></h3><div class="slide__stats"><div class="slide__stat"><strong>50+</strong><span>weekly active stakeholders</span></div><div class="slide__stat"><strong>−80%</strong><span>ad-hoc requests</span></div><div class="slide__stat"><strong>5d → 0</strong><span>wait for a standard answer</span></div></div><footer class="slide__foot"><span>Anonymized · representative figures</span><span class="slide__mark" aria-hidden="true"></span></footer></div></div>
+              <div class="deck-group" role="tabpanel" id="case-deck-2" aria-labelledby="case-tab-2" hidden><div class="slide slide--cover" aria-roledescription="slide" aria-label="1 of 5"><header class="slide__head"><span class="slide__kicker">Case 03 · GenAI</span><span class="slide__num">01 / 05</span></header><div class="slide__cover"><p class="slide__hero"><strong>6 wk</strong><span>gated pilot, funded</span></p><div class="slide__title-block"><h3 class="slide__h1">From GenAI demo <br><em>to governed production.</em></h3><p class="slide__sub">A readiness blueprint with a hard go / no-go gate.</p></div></div><footer class="slide__foot"><span>Anonymized · representative figures</span><span class="slide__mark" aria-hidden="true"></span></footer></div><div class="slide slide--checks" aria-roledescription="slide" aria-label="2 of 5"><header class="slide__head"><span class="slide__kicker">Readiness</span><span class="slide__num">02 / 05</span></header><h3 class="slide__h2">The demo worked. <br><em>The data didn’t.</em></h3><div class="slide__split"><ul class="slide__checks"><li><span>Retrieval surface</span><em>Scattered</em></li><li><span>Access model</span><em>None</em></li><li><span>Evaluation</span><em>Anecdotal</em></li><li><span>Cost per answer</span><em>Unknown</em></li></ul><p class="slide__callout"><strong>0 / 4</strong><span>production prerequisites met</span></p></div><footer class="slide__foot"><span>Anonymized · representative figures</span><span class="slide__mark" aria-hidden="true"></span></footer></div><div class="slide slide--flow" aria-roledescription="slide" aria-label="3 of 5"><header class="slide__head"><span class="slide__kicker">Architecture</span><span class="slide__num">03 / 05</span></header><h3 class="slide__h2">Governed RAG: <br><em>four layers, all measured.</em></h3><ol class="slide__flow"><li><strong>Ingest</strong><span>Connectors · PII scrub</span></li><li><strong>Index</strong><span>Hybrid · ACL-aware</span></li><li><strong>Orchestrate</strong><span>Agents · MCP · guardrails</span></li><li><strong>Evaluate</strong><span>Golden sets · cost</span></li></ol><footer class="slide__foot"><span>Anonymized · representative figures</span><span class="slide__mark" aria-hidden="true"></span></footer></div><div class="slide slide--matrix" aria-roledescription="slide" aria-label="4 of 5"><header class="slide__head"><span class="slide__kicker">Roadmap</span><span class="slide__num">04 / 05</span></header><h3 class="slide__h2">Crawl first. <br><em>Earn the right to run.</em></h3><table class="slide__matrix"><thead><tr><th></th><th scope="col">Scope</th><th scope="col">Metric</th><th scope="col">When</th></tr></thead><tbody><tr class="is-pick"><th scope="row">Crawl<em class="slide__tag">Pick</em></th><td>Internal support copilot</td><td>Deflection</td><td>6 weeks</td></tr><tr><th scope="row">Walk</th><td>Agents + MCP tools</td><td>Hours saved</td><td>Q2</td></tr><tr><th scope="row">Run</th><td>Customer-facing</td><td>Revenue</td><td>Q3–Q4</td></tr></tbody></table><footer class="slide__foot"><span>Anonymized · representative figures</span><span class="slide__mark" aria-hidden="true"></span></footer></div><div class="slide slide--decision" aria-roledescription="slide" aria-label="5 of 5"><header class="slide__head"><span class="slide__kicker">The ask</span><span class="slide__num">05 / 05</span></header><h3 class="slide__h2">Fund 6 weeks. <br><em>Gate everything after.</em></h3><div class="slide__decision"><blockquote>“A 6-week pilot with a hard evaluation gate before anything reaches customers.”</blockquote><ul><li>1 business sponsor</li><li>2 knowledge sources</li><li>Go / no-go at week 6</li></ul></div><footer class="slide__foot"><span>Anonymized · representative figures</span><span class="slide__mark" aria-hidden="true"></span></footer></div></div>
+              </div>
+              <div class="deck-stage__bar">
+                <div class="deck-stage__nav">
+                  <button class="deck-btn" data-dir="-1" aria-label="Previous slide"><span aria-hidden="true">←</span></button>
+                  <button class="deck-btn" data-dir="1" aria-label="Next slide"><span aria-hidden="true">→</span></button>
+                </div>
+                <div class="deck-stage__ticks" aria-hidden="true"></div>
+                <span class="deck-stage__count" aria-live="polite">01 / 05</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="next" class="panel panel--dark cta-band" aria-labelledby="next-heading">
+      <div class="panel__inner wrap">
+        <header class="panel__head">
+          <span class="panel__count">03</span>
+        </header>
+        <h2 id="next-heading" class="cta-band__h">Your problem. This kind of deck.</h2>
+        <p>Every engagement ends in a decision document built to survive a CFO review.</p>
+        <div class="cta-band__actions">
+          <a href="https://calendar.app.google/tgTKHhjmifAGKnSY6" class="btn btn--primary" target="_blank" rel="noopener" data-book>Book a 30-min intro <span class="btn__arrow" aria-hidden="true">↗</span><span class="visually-hidden"> (opens Google Calendar in a new tab)</span></a>
+          <a href="mailto:suazoverger@gmail.com" class="btn btn--secondary">Email directly <span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<!-- FOOTER — same glass, lockup and readouts as the nav -->
+  <footer class="footer" aria-label="Site footer">
+    <span class="footer__glare" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__id">
+          <a href="index.html" class="brand brand--lg" aria-label="Juan Suazo — home">
+            <span class="nav__mark" aria-hidden="true"></span>
+            <span class="brand__name">Juan <em>Suazo</em></span>
+          </a>
+          <p class="footer__role">Data Strategist · Solutions Architect</p>
+        </div>
+      </div>
+
+      <div class="footer__grid">
+        <div>
+          <p class="footer__label">Contact</p>
+          <ul class="footer__list">
+            <li><a href="mailto:suazoverger@gmail.com">suazoverger@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/juan-suazo-verger-42281a24a/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/JUANITOss" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+            <li><a href="assets/Juan-Suazo-Verger-Resume.pdf" download>Resume (PDF) <span aria-hidden="true">↓</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__label">Based in</p>
+          <ul class="footer__list footer__list--plain">
+            <li>Buenos Aires, Argentina</li>
+            <li>Remote, with US teams daily</li>
+            <li>English C1+ · Spanish native</li>
+          </ul>
+        </div>
+        <div class="footer__status">
+          <p class="footer__label">Status</p>
+          <div class="status">
+            <p class="status__state"><span class="status__dot" aria-hidden="true"></span>Open to remote roles</p>
+            <dl class="status__rows">
+              <div><dt>Roles</dt><dd>Solutions Architect · Presales · GenAI</dd></div>
+              <div><dt>Hours</dt><dd>GMT-3, overlaps US working hours</dd></div>
+              <div><dt>Local</dt><dd><time class="status__clock" data-clock>--:--</time> in Buenos Aires</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; <span id="year"></span> Juan Ignacio Suazo Verger</p>
+        <a href="#main" class="footer__top-link" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/lenis.min.js"></script>
+  <script src="js/vendor/lenis-snap.min.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/deck.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

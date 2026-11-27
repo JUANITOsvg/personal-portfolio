@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T12:25:02Z",
+  "title": "Design System: Juan Suazo Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "page": {
+        "role": "neutral",
+        "displayName": "Limestone",
+        "canonical": "oklch(94% 0.008 91)",
+        "tonalRamp": [
+          "oklch(12% 0.006 91)",
+          "oklch(22% 0.006 91)",
+          "oklch(32% 0.006 91)",
+          "oklch(44% 0.007 91)",
+          "oklch(56% 0.007 91)",
+          "oklch(70% 0.007 91)",
+          "oklch(84% 0.008 91)",
+          "oklch(94% 0.008 91)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "oklch(91% 0.011 90)",
+        "tonalRamp": [
+          "oklch(12% 0.008 90)",
+          "oklch(22% 0.008 90)",
+          "oklch(32% 0.009 90)",
+          "oklch(44% 0.009 90)",
+          "oklch(56% 0.010 90)",
+          "oklch(70% 0.010 90)",
+          "oklch(84% 0.011 90)",
+          "oklch(94% 0.011 90)"
+        ]
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Surface 2",
+        "canonical": "oklch(88% 0.014 89)",
+        "tonalRamp": [
+          "oklch(12% 0.010 89)",
+          "oklch(22% 0.011 89)",
+          "oklch(32% 0.011 89)",
+          "oklch(44% 0.012 89)",
+          "oklch(56% 0.012 89)",
+          "oklch(70% 0.013 89)",
+          "oklch(84% 0.014 89)",
+          "oklch(94% 0.014 89)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "oklch(21% 0.007 229)",
+        "tonalRamp": [
+          "oklch(12% 0.007 229)",
+          "oklch(22% 0.007 229)",
+          "oklch(32% 0.007 229)",
+          "oklch(44% 0.007 229)",
+          "oklch(56% 0.006 229)",
+          "oklch(70% 0.006 229)",
+          "oklch(84% 0.005 229)",
+          "oklch(94% 0.005 229)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Graphite 2",
+        "canonical": "oklch(27% 0.009 220)",
+        "tonalRamp": [
+          "oklch(12% 0.009 220)",
+          "oklch(22% 0.009 220)",
+          "oklch(32% 0.009 220)",
+          "oklch(44% 0.009 220)",
+          "oklch(56% 0.008 220)",
+          "oklch(70% 0.008 220)",
+          "oklch(84% 0.007 220)",
+          "oklch(94% 0.007 220)"
+        ]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Text Secondary",
+        "canonical": "oklch(42% 0.007 224)",
+        "tonalRamp": [
+          "oklch(12% 0.006 224)",
+          "oklch(22% 0.007 224)",
+          "oklch(32% 0.007 224)",
+          "oklch(44% 0.007 224)",
+          "oklch(56% 0.007 224)",
+          "oklch(70% 0.006 224)",
+          "oklch(84% 0.006 224)",
+          "oklch(94% 0.006 224)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted (decorative)",
+        "canonical": "oklch(64% 0.011 94)",
+        "tonalRamp": [
+          "oklch(12% 0.008 94)",
+          "oklch(22% 0.009 94)",
+          "oklch(32% 0.009 94)",
+          "oklch(44% 0.010 94)",
+          "oklch(56% 0.010 94)",
+          "oklch(70% 0.010 94)",
+          "oklch(84% 0.010 94)",
+          "oklch(94% 0.009 94)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Petrol Teal",
+        "canonical": "oklch(48% 0.072 198)",
+        "tonalRamp": [
+          "oklch(12% 0.062 198)",
+          "oklch(22% 0.065 198)",
+          "oklch(32% 0.067 198)",
+          "oklch(44% 0.071 198)",
+          "oklch(56% 0.070 198)",
+          "oklch(70% 0.066 198)",
+          "oklch(84% 0.062 198)",
+          "oklch(94% 0.059 198)"
+        ]
+      },
+      "accent-text": {
+        "role": "primary",
+        "displayName": "Teal Text",
+        "canonical": "oklch(38% 0.057 198)",
+        "tonalRamp": [
+          "oklch(12% 0.051 198)",
+          "oklch(22% 0.053 198)",
+          "oklch(32% 0.055 198)",
+          "oklch(44% 0.056 198)",
+          "oklch(56% 0.053 198)",
+          "oklch(70% 0.050 198)",
+          "oklch(84% 0.046 198)",
+          "oklch(94% 0.044 198)"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Teal Hover",
+        "canonical": "oklch(42% 0.062 198)",
+        "tonalRamp": [
+          "oklch(12% 0.055 198)",
+          "oklch(22% 0.057 198)",
+          "oklch(32% 0.060 198)",
+          "oklch(44% 0.062 198)",
+          "oklch(56% 0.059 198)",
+          "oklch(70% 0.055 198)",
+          "oklch(84% 0.052 198)",
+          "oklch(94% 0.049 198)"
+        ]
+      },
+      "accent-on-dark": {
+        "role": "primary",
+        "displayName": "Teal on Dark",
+        "canonical": "oklch(81% 0.044 196)",
+        "tonalRamp": [
+          "oklch(12% 0.032 196)",
+          "oklch(22% 0.034 196)",
+          "oklch(32% 0.036 196)",
+          "oklch(44% 0.038 196)",
+          "oklch(56% 0.040 196)",
+          "oklch(70% 0.042 196)",
+          "oklch(84% 0.044 196)",
+          "oklch(94% 0.042 196)"
+        ]
+      },
+      "danger": {
+        "role": "functional",
+        "displayName": "Danger",
+        "canonical": "oklch(48% 0.150 28)",
+        "tonalRamp": [
+          "oklch(20% 0.08 28)",
+          "oklch(30% 0.11 28)",
+          "oklch(40% 0.14 28)",
+          "oklch(48% 0.15 28)",
+          "oklch(58% 0.14 28)",
+          "oklch(70% 0.10 28)",
+          "oklch(84% 0.05 28)",
+          "oklch(94% 0.02 28)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "h1 only. Schibsted Grotesk 600, tight tracking; <em> in upright teal; faint graphite offset shadow."
+      },
+      "stat": {
+        "displayName": "Stat",
+        "purpose": "Proof numbers in Schibsted Grotesk with lining tabular figures and a teal offset shadow."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2 in IBM Plex Sans 500, sentence case, faint 0.12rem offset shadow."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3 and case titles in IBM Plex Sans 500."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Intro paragraphs under headings, text-secondary."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running prose in IBM Plex Sans 400."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Stat labels, issuers, focus items."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase tracked micro-labels: eyebrows, nav, tags, meta rows. Never below 11px."
+      },
+      "mono": {
+        "displayName": "Readout",
+        "purpose": "IBM Plex Mono: panel counters (01 / 06), rail labels, slide heads, proof labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-lift",
+        "value": "0 14px 30px -18px rgba(21,25,27,0.35)",
+        "purpose": "Hover-only lift on linked cards, paired with translateY(-2px)."
+      },
+      {
+        "name": "text-offset",
+        "value": "0.06em 0.06em 0 rgba(21,25,27,0.07)",
+        "purpose": "h1 and brand name offset print."
+      },
+      {
+        "name": "stat-offset",
+        "value": "0.12rem 0.12rem 0 rgba(29,106,108,0.2)",
+        "purpose": "Teal offset under stat numbers (0.10–0.15rem, 20–22% alpha)."
+      },
+      {
+        "name": "headline-offset",
+        "value": "0.12rem 0.12rem 0 rgba(21,25,27,0.06)",
+        "purpose": "Faint graphite offset on h2."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "UI transitions, entrances, button fill wipe."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "Hero ruler clip-path draw."
+      },
+      {
+        "name": "button-fill",
+        "value": "240ms",
+        "purpose": "scaleX ink fill on buttons."
+      },
+      {
+        "name": "hero-enter",
+        "value": "700ms",
+        "purpose": "One-time hero stagger, 220–560ms delays."
+      },
+      {
+        "name": "reveal",
+        "value": "500ms",
+        "purpose": "One-time block reveal, 12px rise."
+      },
+      {
+        "name": "panel-recede",
+        "value": "scroll-linked",
+        "purpose": "Covered panel: scale to 0.92, rise 6vh, blur to 8px (fine pointer), fade to 25%, graphite veil to 55%."
+      },
+      {
+        "name": "snap",
+        "value": "proximity 40%, 0.9s",
+        "purpose": "Lenis Snap to each panel start (and the bottom of tall panels); fine pointer only."
+      },
+      {
+        "name": "slide-change",
+        "value": "260–320ms",
+        "purpose": "Deck slides: opacity + 24px translate."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "hero-rebalance",
+        "value": "1100px",
+        "purpose": "Hero record moves to cols 6–12."
+      },
+      {
+        "name": "journey-stack",
+        "value": "1024px",
+        "purpose": "Timeline and certs stack."
+      },
+      {
+        "name": "nav-mobile",
+        "value": "900px",
+        "purpose": "Nav collapses; hero and value grid stack."
+      },
+      {
+        "name": "timeline-stack",
+        "value": "768px",
+        "purpose": "Timeline meta stacks above points."
+      },
+      {
+        "name": "proof-rows",
+        "value": "600px",
+        "purpose": "Hero proof cells become rows."
+      },
+      {
+        "name": "full-buttons",
+        "value": "480px",
+        "purpose": "Buttons go full width."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Teal at rest; graphite fills in from the left on hover.",
+      "html": "<a href=\"#\" class=\"ds-btn ds-btn--primary\">Book a 30-min intro <span>→</span></a>",
+      "css": ".ds-btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 24px;overflow:hidden;font:500 12.5px/1 'IBM Plex Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;border:1px solid transparent;transition:color 220ms ease,border-color 220ms ease,transform 160ms cubic-bezier(.23,1,.32,1)}.ds-btn::before{content:'';position:absolute;inset:0;z-index:-1;transform:scaleX(0);transform-origin:right;transition:transform 240ms cubic-bezier(.23,1,.32,1);background:#15191B}.ds-btn:hover::before{transform:scaleX(1);transform-origin:left}.ds-btn:active{transform:scale(.97)}.ds-btn--primary{background:#1D6A6C;border-color:#1D6A6C;color:#EEECE6}.ds-btn--primary:hover{border-color:#15191B}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Top and bottom rails over a faint tint; graphite fills in and the text flips to limestone.",
+      "html": "<a href=\"#\" class=\"ds-btn ds-btn--secondary\">See the work <span>→</span></a>",
+      "css": ".ds-btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 24px;overflow:hidden;font:500 12.5px/1 'IBM Plex Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;border:1px solid transparent;transition:color 220ms ease,border-color 220ms ease,transform 160ms cubic-bezier(.23,1,.32,1)}.ds-btn::before{content:'';position:absolute;inset:0;z-index:-1;transform:scaleX(0);transform-origin:right;transition:transform 240ms cubic-bezier(.23,1,.32,1);background:#15191B}.ds-btn:hover::before{transform:scaleX(1);transform-origin:left}.ds-btn:active{transform:scale(.97)}.ds-btn--secondary{background:rgba(21,25,27,.04);border-color:rgba(21,25,27,.55) transparent;color:#15191B}.ds-btn--secondary:hover{color:#EEECE6;border-color:#15191B}"
+    },
+    {
+      "name": "Ruler Divider",
+      "kind": "divider",
+      "refersTo": "nier-rule",
+      "description": "Hairline, teal lead bar and fading 8px ticks between sections.",
+      "html": "<div class=\"ds-rule\"></div>",
+      "css": ".ds-rule{position:relative;height:12px;border-top:1px solid rgba(21,25,27,.55)}.ds-rule::before{content:'';position:absolute;left:0;top:-1px;width:44px;height:4px;background:#1D6A6C}.ds-rule::after{content:'';position:absolute;left:60px;right:0;top:4px;height:5px;background:repeating-linear-gradient(90deg,rgba(21,25,27,.34) 0 1px,transparent 1px 8px);-webkit-mask-image:linear-gradient(90deg,#000 18%,transparent 62%);mask-image:linear-gradient(90deg,#000 18%,transparent 62%)}"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Inset surface (timeline items) with a teal bar and hairline on the left edge.",
+      "html": "<div class=\"ds-panel\">Data Strategist · 2022 – present</div>",
+      "css": ".ds-panel{background-color:#E4E1D9;background-image:linear-gradient(90deg,#1D6A6C 0 3px,transparent 3px 8px,rgba(21,25,27,.14) 8px 9px,transparent 9px);padding:32px 36px 32px 44px;font:500 17px/1.3 \"IBM Plex Sans\",sans-serif;color:#15191B}"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Hairline-bordered mono tag for case focus items and skills.",
+      "html": "<span class=\"ds-tag\">GenAI</span>",
+      "css": ".ds-tag{display:inline-block;padding:5px 10px;border:1px solid rgba(21,25,27,.14);font:400 11px/1.4 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.04em;color:#4A4F51}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Field Report",
+    "overview": "The page reads as a strategy briefing: a document a hiring manager or VP of Data would recognise from their own work. It takes its grammar from the YoRHa interface (square corners, measured ruler dividers, ink-fill buttons, square markers, arrow labels) and edits out everything that reads as a game. There are no emblems, no all-caps headings and no in-world wording. What remains is precision: the visual language of measurement, which suits a data strategist.\n\nThe audience is a time-pressed recruiter or technical leader deciding fit in under five minutes. The first screen has to establish credibility with hard numbers and leave nothing between arrival and a booked intro call.",
+    "keyCharacteristics": [
+      "Light-first: limestone paper, graphite ink, one petrol-teal accent",
+      "Zero border-radius everywhere",
+      "Text leads every screen: no emblem, illustration or decorative symbol above a heading",
+      "Caps and tracking are reserved for 11px labels; headings stay in sentence case",
+      "Numbers are data: big Schibsted Grotesk figures with lining numerals and a faint teal offset shadow"
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Teal is the only hue on the page. Status, emphasis and interactivity all come from teal, graphite or weight, never a second colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Teal-Text Rule",
+        "body": "Running teal text uses #134C4E on light grounds and #9FC9C9 on graphite. Raw #1D6A6C is for fills and markers.",
+        "section": "colors"
+      },
+      {
+        "name": "The Caps-Are-Labels Rule",
+        "body": "Uppercase with tracking is only for text at 13px and below. Headings are never all-caps.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lining Figures Rule",
+        "body": "`body` sets `font-variant-numeric: lining-nums`, so figures stay lining across every face and fallback.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do lead every screen with text and real numbers taken from the resume.",
+      "Do use squares for markers, → for eyebrows, and rulers between sections.",
+      "Do keep one primary and one secondary button per action group."
+    ],
+    "donts": [
+      "Don't add emblems, triangles, diamonds, circles or eye shapes anywhere.",
+      "Don't set headings in all caps or track anything above 13px.",
+      "Don't round a corner.",
+      "Don't use raw #1D6A6C for body-size text, or #8E8C85 for any text.",
+      "Don't use game wording (\"unit data\", \"quest\", \"mission\") in copy.",
+      "Don't animate width, padding or margin. Hover fills use `scaleX`."
+    ]
+  }
+}
