@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+.claude/
+
+# design-tool output (screenshots, Chrome profile) — never publish
+.taste-skill/
+.impeccable/live/
+.impeccable/hook.cache.json

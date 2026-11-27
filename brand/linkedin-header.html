@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Schibsted+Grotesk:wght@400;600&display=block" rel="stylesheet">
+<style>
+  /* LinkedIn banner, 1584x396. The profile photo covers the lower left,
+     so the type block sits right; the ruler runs above it like the site. */
+  :root {
+    --page: #EEECE6; --ink: #15191B; --text-secondary: #4A4F51;
+    --accent: #1D6A6C; --accent-text: #134C4E;
+    --line: rgba(21, 25, 27, 0.14); --line-strong: rgba(21, 25, 27, 0.55);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1584px; height: 396px; overflow: hidden; }
+  body {
+    position: relative;
+    background:
+      radial-gradient(120% 140% at 78% 40%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 60%),
+      linear-gradient(90deg, rgba(21, 25, 27, 0.028) 1px, transparent 1px) 0 0 / 4px 4px,
+      linear-gradient(rgba(21, 25, 27, 0.028) 1px, transparent 1px) 0 0 / 4px 4px,
+      var(--page);
+    font-family: 'IBM Plex Sans', sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: lining-nums;
+  }
+
+  /* Ruler: strong hairline, teal tab, tick track */
+  .rule {
+    position: absolute;
+    left: 96px; right: 96px; top: 64px;
+    height: 12px;
+    border-top: 1px solid var(--line-strong);
+  }
+  .rule::before {
+    content: ''; position: absolute; left: 0; top: -1px;
+    width: 64px; height: 4px; background: var(--accent);
+  }
+  .rule::after {
+    content: ''; position: absolute; left: 84px; width: 420px; top: 5px; height: 6px;
+    background: repeating-linear-gradient(90deg, rgba(21, 25, 27, 0.34) 0 1px, transparent 1px 8px);
+  }
+
+  /* Type block, right */
+  .id {
+    position: absolute;
+    right: 120px;
+    top: 50%;
+    transform: translateY(-46%);
+    width: 600px;
+  }
+  .name {
+    display: flex; align-items: center; gap: 22px;
+    font-family: 'Schibsted Grotesk', sans-serif;
+    font-size: 92px; font-weight: 600; line-height: 1;
+    letter-spacing: -0.035em;
+    text-shadow: 0.06em 0.06em 0 rgba(21, 25, 27, 0.07);
+  }
+  .name em { font-style: normal; font-weight: 400; color: var(--text-secondary); }
+  .mark { display: inline-flex; flex-direction: column; gap: 7px; width: 44px; flex-shrink: 0; }
+  .mark::before, .mark::after { content: ''; display: block; height: 5px; }
+  .mark::before { background: var(--accent); }
+  .mark::after { width: 62%; background: var(--ink); }
+
+  .ledger {
+    margin-top: 34px;
+    margin-left: 66px;
+    border-top: 1px solid var(--line-strong);
+  }
+  .row {
+    display: grid;
+    align-items: baseline;
+    padding-block: 13px;
+    border-bottom: 1px solid var(--line);
+  }
+  .row span:last-child { font-size: 24px; font-weight: 500; letter-spacing: -0.01em; }
+  .row .mail { font-family: 'IBM Plex Mono', monospace; font-size: 21px; font-weight: 400; letter-spacing: 0; color: var(--accent-text); }
+</style>
+</head>
+<body>
+  <div class="rule"></div>
+  <div class="id">
+    <p class="name"><span class="mark"></span><span>Juan <em>Suazo</em></span></p>
+    <div class="ledger">
+      <p class="row"><span>Software Engineer</span></p>
+      <p class="row"><span class="mail">suazoverger@gmail.com</span></p>
+    </div>
+  </div>
+</body>
+</html>

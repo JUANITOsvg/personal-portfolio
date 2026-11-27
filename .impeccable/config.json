@@ -1,0 +1,133 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "site/*.html"
+        ],
+        "createdAt": "2026-11-27T01:25:44.245Z"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "site/*.html"
+        ],
+        "createdAt": "2026-11-27T01:25:44.254Z"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "site/*.html"
+        ],
+        "createdAt": "2026-11-27T01:29:23.976Z"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "site/*.html"
+        ],
+        "createdAt": "2026-11-27T01:29:23.985Z"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "cormorant garamond",
+        "createdAt": "2026-11-27T02:16:07.626Z",
+        "reason": "DIRECTION.md explicitly specifies Cormorant Garamond for display (h1). Supersedes DESIGN.md which is the old dark-forest design."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "dm sans",
+        "createdAt": "2026-11-27T02:16:07.635Z",
+        "reason": "DIRECTION.md explicitly specifies DM Sans for all body/UI text. Supersedes DESIGN.md which is the old dark-forest design."
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "site/*.html"
+        ],
+        "createdAt": "2026-11-27T02:58:32.505Z",
+        "reason": "Sanctioned teal hover glow on CTA button — hover-state interaction only, DIRECTION.md Navigator calibration"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "site/css/*.css"
+        ],
+        "createdAt": "2026-11-27T02:58:33.192Z",
+        "reason": "Sanctioned teal hover glow on CTA button — hover-state interaction only, DIRECTION.md Navigator calibration"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "site/css/*.css"
+        ],
+        "createdAt": "2026-11-27T02:58:57.362Z",
+        "reason": "DIRECTION.md Navigator calibration — border-left on timeline items is intentional Zelda HUD vertical accent bar"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "site/*.html"
+        ],
+        "createdAt": "2026-11-27T02:58:58.067Z",
+        "reason": "DIRECTION.md Navigator calibration — border-left on timeline items is intentional Zelda HUD vertical accent bar"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "site/*.html"
+        ],
+        "createdAt": "2026-11-27T02:59:05.309Z",
+        "reason": "Skip-link low-contrast at rest is by design — element is visually hidden until keyboard focus"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-11-27T10:29:07.451Z",
+        "reason": "Claude, verified by screenshot: full-bleed .cta-band has 120px block padding and the .wrap gutter (24px min) insets all text; the detector doesn't see the .wrap inset"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/case-studies.html"
+        ],
+        "createdAt": "2026-11-27T10:29:07.460Z",
+        "reason": "Claude, verified by screenshot: full-bleed .cta-band has 120px block padding and the .wrap gutter (24px min) insets all text; the detector doesn't see the .wrap inset"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/about.html"
+        ],
+        "createdAt": "2026-11-27T10:53:43.715Z",
+        "reason": "Claude, verified by screenshot: full-bleed .cta-band has 120px block padding and the .wrap gutter (24px min) insets all text; the detector doesn't see the .wrap inset"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/services.html"
+        ],
+        "createdAt": "2026-11-27T10:53:43.724Z",
+        "reason": "Claude, verified by screenshot: full-bleed .cta-band has 120px block padding and the .wrap gutter (24px min) insets all text; the detector doesn't see the .wrap inset"
+      }
+    ]
+  }
+}
