@@ -1,0 +1,7 @@
+# Copy this file to e.g. genai-walkthrough.yaml (drop the .example) and fill it in.
+title: Walking through the GenAI readiness architecture
+url: https://www.loom.com/share/REPLACE_ME   # Loom share link or YouTube URL
+description: Context, trade-offs and the recommendation — in under two minutes.
+duration: "2:00"
+order: 1
+deck: genai-readiness   # optional: links to src/content/decks/genai-readiness.yaml

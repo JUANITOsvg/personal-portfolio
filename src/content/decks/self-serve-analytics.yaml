@@ -1,0 +1,46 @@
+# Figures are anonymized/representative — replace with numbers you can defend in an interview.
+title: Architecting Self-Serve Analytics for 50+ Product & Growth Stakeholders
+tag: Revenue Enablement
+order: 2
+focus: [User interviews, Metric definitions, Adoption impact]
+
+slides:
+  - kind: title
+    kicker: Case Study · Product & Revenue Enablement
+    title: Self-Serve Analytics for 50+ Stakeholders
+    subtitle: From ad-hoc ticket queue to one trusted source of truth.
+
+  - kind: bullets
+    kicker: Discovery
+    title: What 20 user interviews told us
+    items:
+      - Teams answered the same question with three different numbers
+      - Average data request waited 6 days in the queue
+      - Nobody trusted “active user” — four competing definitions
+      - Growth wanted speed; Finance wanted auditability
+
+  - kind: flow
+    kicker: Architecture
+    title: One governed path from raw to decision
+    steps:
+      - { label: Raw sources, sub: Events · CRM · Billing }
+      - { label: Modeled layer, sub: "Tested, documented tables" }
+      - { label: Metric layer, sub: "Single definitions, owned" }
+      - { label: Self-serve, sub: Dashboards & exploration }
+
+  - kind: matrix
+    kicker: Metric governance
+    title: Every metric has an owner
+    columns: [Definition, Owner, Refresh]
+    rows:
+      - { label: Active User, cells: [≥1 core action / 28d, Product, Daily], pick: true }
+      - { label: Net Revenue, cells: [Billed − refunds, Finance, Daily] }
+      - { label: Activation, cells: [Setup done ≤ 7d, Growth, Hourly] }
+
+  - kind: stats
+    kicker: Adoption impact
+    title: What changed in two quarters
+    stats:
+      - { value: 50+, label: Weekly active stakeholders }
+      - { value: −70%, label: Ad-hoc data tickets }
+      - { value: 6d → 0, label: Wait for a standard answer }

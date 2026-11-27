@@ -1,0 +1,63 @@
+---
+// Section header marker: a ringed medallion holding the triangle logo,
+// with faint orbit rings and line-work radiating behind the heading.
+interface Props {
+  index: string;
+  label: string;
+}
+const { index, label } = Astro.props;
+
+const C = 300; // orbit system center (viewBox 600)
+const ticks = Array.from({ length: 72 }, (_, i) => {
+  const a = (i / 72) * Math.PI * 2;
+  const r1 = i % 6 === 0 ? 172 : 177;
+  return [C + Math.cos(a) * r1, C + Math.sin(a) * r1, C + Math.cos(a) * 182, C + Math.sin(a) * 182].map((n) => n.toFixed(1));
+});
+const arc = (r: number, a0: number, a1: number) => {
+  const p = (a: number) => [C + r * Math.cos((a * Math.PI) / 180), C + r * Math.sin((a * Math.PI) / 180)];
+  const [x0, y0] = p(a0);
+  const [x1, y1] = p(a1);
+  return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+};
+---
+
+<div class="smark">
+  <span class="smark__node" aria-hidden="true">
+    <svg class="smark__orbits" viewBox="0 0 600 600">
+      <g fill="none" stroke="#d4af37">
+        <circle cx={C} cy={C} r="92" stroke-opacity="0.48" stroke-width=".8" />
+        <circle cx={C} cy={C} r="98" stroke-opacity="0.26" stroke-width=".6" stroke-dasharray="2 5" />
+        <g class="smark__spin">
+          <path d={`M${C} ${C - 124}L${C + 124} ${C}L${C} ${C + 124}L${C - 124} ${C}Z`} stroke-opacity="0.24" stroke-width=".7" />
+          {[0, 90, 180, 270].map((deg) => (
+            <path transform={`rotate(${deg} ${C} ${C})`} d={`M${C - 7} ${C - 166}L${C} ${C - 156}L${C + 7} ${C - 166}`} stroke-opacity="0.5" stroke-width=".9" />
+          ))}
+        </g>
+        <circle cx={C} cy={C} r="150" stroke-opacity="0.22" stroke-width=".6" />
+        <g class="smark__spin smark__spin--rev">
+          {ticks.map(([x1, y1, x2, y2], i) => (
+            <line x1={x1} y1={y1} x2={x2} y2={y2} stroke-opacity={i % 6 === 0 ? 0.55 : 0.25} stroke-width=".7" />
+          ))}
+          <path d={arc(196, -30, 20)} stroke-opacity="0.60" stroke-width="1" />
+          <path d={arc(196, 150, 175)} stroke-opacity="0.48" stroke-width="1" />
+        </g>
+        <circle cx={C} cy={C} r="250" stroke-opacity="0.15" stroke-width=".6" />
+      </g>
+    </svg>
+    <svg class="smark__medal" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="30" fill="rgba(8,25,15,.85)" stroke="#d4af37" stroke-opacity="0.60" stroke-width=".8" />
+      <circle class="smark__dash" cx="32" cy="32" r="26" fill="none" stroke="#d4af37" stroke-opacity="0.60" stroke-width=".7" stroke-dasharray="1 3.2" />
+      <g fill="none" stroke="#e9cf7a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M32 17 45 40H19Z" />
+        <path d="M26 40 32 29.5 38 40" />
+      </g>
+      <g fill="#d4af37">
+        <path d="M32 0.5l1.6 1.6-1.6 1.6-1.6-1.6z" />
+        <path d="M32 60.3l1.6 1.6-1.6 1.6-1.6-1.6z" />
+        <path d="M0.5 32l1.6-1.6 1.6 1.6-1.6 1.6z" />
+        <path d="M60.3 32l1.6-1.6 1.6 1.6-1.6 1.6z" />
+      </g>
+    </svg>
+  </span>
+  <p class="smark__text"><em>{index}</em><span>{label}</span></p>
+</div>

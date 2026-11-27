@@ -1,0 +1,113 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type Slide = CollectionEntry<'decks'>['data']['slides'][number];
+
+interface Props {
+  slide: Slide;
+  index: number;
+  total: number;
+  deckTag: string;
+}
+
+const { slide, index, total, deckTag } = Astro.props;
+const maxBar = slide.kind === 'bars' ? Math.max(...slide.bars.map((b) => b.value)) : 1;
+---
+
+<div class="slide-c">
+<div class={`slide slide--${slide.kind}`}>
+  <div class="slide__frame" aria-hidden="true"></div>
+  <header class="slide__head">
+    <span class="slide__kicker">{slide.kicker}</span>
+    <span class="slide__num">{String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
+  </header>
+
+  {slide.kind === 'title' && (
+    <div class="slide__title-block">
+      <svg class="slide__crest" viewBox="0 0 60 52" aria-hidden="true">
+        <path d="M30 2 58 50H2Z" fill="none" stroke="currentColor" stroke-width="2" />
+        <path d="M30 26 44 50H16Z" fill="currentColor" opacity=".35" />
+      </svg>
+      <h3 class="slide__h1">{slide.title}</h3>
+      <p class="slide__sub">{slide.subtitle}</p>
+    </div>
+  )}
+
+  {slide.kind !== 'title' && <h3 class="slide__h2">{slide.title}</h3>}
+
+  {slide.kind === 'bullets' && (
+    <ul class="slide__bullets">
+      {slide.items.map((item) => <li>{item}</li>)}
+    </ul>
+  )}
+
+  {slide.kind === 'matrix' && (
+    <table class="slide__matrix">
+      <thead>
+        <tr>
+          <th></th>
+          {slide.columns.map((c) => <th>{c}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {slide.rows.map((r) => (
+          <tr class={r.pick ? 'is-pick' : ''}>
+            <th scope="row">{r.pick && <span class="pick-mark">◆</span>}{r.label}</th>
+            {r.cells.map((c) => <td>{c}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )}
+
+  {slide.kind === 'stats' && (
+    <div class="slide__stats">
+      {slide.stats.map((s) => (
+        <div class="slide__stat">
+          <strong>{s.value}</strong>
+          <span>{s.label}</span>
+        </div>
+      ))}
+    </div>
+  )}
+
+  {slide.kind === 'flow' && (
+    <ol class="slide__flow">
+      {slide.steps.map((s) => (
+        <li>
+          <strong>{s.label}</strong>
+          <span>{s.sub}</span>
+        </li>
+      ))}
+    </ol>
+  )}
+
+  {slide.kind === 'bars' && (
+    <div class="slide__bars">
+      <span class="slide__unit">{slide.unit}</span>
+      {slide.bars.map((b) => (
+        <div class={`bar bar--${b.tone}`}>
+          <span class="bar__label">{b.label}</span>
+          <span class="bar__track">
+            <span class="bar__fill" style={`--w:${(b.value / maxBar) * 100}%`}></span>
+          </span>
+          <span class="bar__value">{b.value}%</span>
+        </div>
+      ))}
+    </div>
+  )}
+
+  {slide.kind === 'decision' && (
+    <div class="slide__decision">
+      <blockquote>“{slide.quote}”</blockquote>
+      <ul>
+        {slide.asks.map((a) => <li>{a}</li>)}
+      </ul>
+    </div>
+  )}
+
+  <footer class="slide__foot">
+    <span>Juan Suazo · {deckTag}</span>
+  </footer>
+</div>
+</div>

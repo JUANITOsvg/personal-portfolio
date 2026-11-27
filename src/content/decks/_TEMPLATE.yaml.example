@@ -1,0 +1,57 @@
+# Copy to e.g. my-new-case.yaml (drop the .example). The file name becomes the deck id.
+title: Full card title shown on the site
+tag: Short Category
+order: 4                  # lower = earlier on the page
+featured: true            # false hides it without deleting
+focus: [Chip one, Chip two, Chip three]
+
+# Option A — a real exported deck: put the PDF in public/decks/ and the cover in public/decks/
+# pdf: /decks/my-new-case.pdf
+# cover: /decks/my-new-case.jpg
+
+# Option B — HTML slides (any mix of these kinds). Remove the ones you don't need.
+slides:
+  - kind: title
+    kicker: Case Study · Category
+    title: Big title
+    subtitle: One-line hook.
+
+  - kind: bullets
+    kicker: Discovery
+    title: What we learned
+    items: [First point, Second point, Third point]
+
+  - kind: bars                 # horizontal bar chart, values shown as %
+    kicker: The problem
+    title: Where the money went
+    unit: "% of spend"
+    bars:
+      - { label: Item A, value: 40, tone: gold }    # tone: gold | green | muted
+      - { label: Item B, value: 25 }
+
+  - kind: matrix               # table; pick: true highlights the recommended row
+    kicker: Options
+    title: Trade-off matrix
+    columns: [Cost, Risk, Time]
+    rows:
+      - { label: Option 1, cells: [High, Low, 3 mo], pick: true }
+      - { label: Option 2, cells: [Low, High, 1 mo] }
+
+  - kind: flow                 # 4 boxes left-to-right work best
+    kicker: Architecture
+    title: How it fits together
+    steps:
+      - { label: Step 1, sub: Detail }
+      - { label: Step 2, sub: Detail }
+
+  - kind: stats                # 3 big numbers
+    kicker: Impact
+    title: Results
+    stats:
+      - { value: 32%, label: What it means }
+
+  - kind: decision
+    kicker: The ask
+    title: Recommendation
+    quote: The one sentence leadership should remember.
+    asks: [Resource one, Resource two]

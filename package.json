@@ -1,0 +1,22 @@
+{
+  "name": "juan-suazo-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "predev": "node -e \"require('fs').rmSync('node_modules/.astro',{recursive:true,force:true})\"",
+    "dev": "astro dev",
+    "prebuild": "node -e \"require('fs').rmSync('node_modules/.astro',{recursive:true,force:true})\"",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jost": "^5.3.0",
+    "astro": "^6.4.8"
+  }
+}
