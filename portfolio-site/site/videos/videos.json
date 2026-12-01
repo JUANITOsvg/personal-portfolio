@@ -1,0 +1,29 @@
+{
+  // VIDEO ESSAYS. One entry per video, inside "items". Order doesn't matter: newest date first.
+  // To add one: copy the block between the two lines below, paste it inside "items": [ ],
+  // remove the /* */ around it, and change the values. Separate entries with a comma.
+  // Saving rebuilds the site while `npm run dev` runs. Check with: npm run check
+
+  "items": [
+  ]
+
+  /* ---------- COPY FROM HERE ----------
+    {
+      "id": "lakehouse-in-12-minutes",         // unique, lowercase-with-dashes
+      "title": "A lakehouse in 12 minutes",
+      "summary": "One sentence on what the viewer learns.",
+      "date": "2026-12",                       // "YYYY-MM" or "YYYY-MM-DD"
+      "duration": "12:40",                     // optional
+      "topic": "Lakehouse",                    // optional, shown next to the duration
+
+      // Source: keep ONE of these three and delete the other two
+      "youtube": "VIDEO_ID",                   // the part after watch?v=
+      "loom": "VIDEO_ID",                      // the part after loom.com/share/
+      "file": "assets/my-video.mp4",           // a file you put in site/videos/assets/
+      "poster": "assets/my-video.jpg",         // optional, only with "file"
+
+      "featured": true,                        // optional: show on the home page (two at most)
+      "draft": false                           // optional: true hides it from the site
+    }
+  ---------- TO HERE ---------- */
+}

@@ -1,0 +1,75 @@
+{
+  // CASE STUDIES. Each entry becomes its own page: site/case-studies/<id>.html
+  // To add one: copy the block between the two lines below, paste it inside "items": [ ],
+  // remove the /* */ around it, and change the values. Separate entries with a comma.
+  // Any section (context, options, roadmap, artifacts) can be deleted: the page skips it.
+  // Put diagrams in site/case-studies/assets/. Saving rebuilds while `npm run dev` runs.
+  // Every sentence must be true. No numbers you can't show.
+
+  "items": [
+  ]
+
+  /* ---------- COPY FROM HERE ----------
+    {
+      "id": "governed-rag",                    // unique, lowercase-with-dashes; also the page name
+      "title": "Governed RAG for a regulated support team",
+      "summary": "Two sentences: the organization (say if it's fictional) and the decision.",
+      "date": "2026-12",                       // "YYYY-MM" or "YYYY-MM-DD"
+      "domain": "Fintech support",
+      "driver": "Compliance",                  // compliance, cost, latency, growth...
+      "scope": "Retrieval + agents",
+      "type": "Exercise",                      // Blueprint, Real work or Exercise: always say which
+      "image": "assets/governed-rag-card.png", // optional: card image, about 1600x900
+      "imageAlt": "Target architecture",
+      "tags": ["Databricks", "MCP"],
+      "featured": true,                        // optional: show on the home page (two at most)
+      "draft": false,                          // optional: true hides it from the site
+
+      // 1. Context and constraints: why the design fits this domain
+      "context": {
+        "lead": "Why this design fits this domain, in two or three sentences.",
+        "constraints": [
+          { "label": "Compliance", "text": "Answers must cite their source; PII never leaves the region." },
+          { "label": "Cost", "text": "The constraint, in one line." },
+          { "label": "Latency", "text": "The constraint, in one line." }
+        ]
+      },
+
+      // 2. Options and trade-offs: what was rejected, what the pick gives up
+      "options": {
+        "lead": "What was chosen and what it gave up, in one or two sentences.",
+        "rows": [
+          { "option": "Fine-tune a model", "why": "Stale within weeks; no citations", "givesUp": "" },
+          { "option": "Search only", "why": "Fast, but no synthesis", "givesUp": "" },
+          { "option": "Governed RAG", "why": "Citations and access control by design", "givesUp": "Higher latency per answer", "chosen": true }
+        ]
+      },
+
+      // 3. Target state and roadmap: from today to the target, in phases
+      "roadmap": {
+        "lead": "Where the organization ends up, in one sentence.",
+        "diagram": "assets/governed-rag-target.svg",   // optional
+        "diagramAlt": "Target architecture",
+        "phases": [
+          { "when": "Phase 1 · 6 weeks", "name": "Crawl", "text": "What ships, and the gate to move on." },
+          { "when": "Phase 2 · Q2", "name": "Walk", "text": "What ships, and the gate to move on." },
+          { "when": "Phase 3 · Q3", "name": "Run", "text": "What ships, and the gate to move on." }
+        ]
+      },
+
+      // 4. Artifacts: decision records, cost and governance controls, how outcomes are measured
+      "artifacts": {
+        "lead": "The ADRs behind the design and the controls around it.",
+        "adrs": [
+          { "id": "ADR-001", "status": "Accepted", "title": "Hybrid retrieval", "text": "Context, decision, consequence, in two sentences.", "link": "https://github.com/JUANITOss/governed-rag/blob/main/adr/001.md" },
+          { "id": "ADR-002", "status": "Accepted", "title": "Decision title", "text": "Context, decision, consequence." }
+        ],
+        "controls": [
+          { "label": "Cost control", "text": "e.g. per-workspace budget alerts" },
+          { "label": "Governance", "text": "e.g. row-level access mirrored into the index" },
+          { "label": "Outcome measured by", "text": "The metric and how it is measured" }
+        ]
+      }
+    }
+  ---------- TO HERE ---------- */
+}

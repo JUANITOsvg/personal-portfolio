@@ -1,0 +1,30 @@
+{
+  // PROJECTS: blueprints, builds and prototypes. One entry per project, inside "items".
+  // To add one: copy the block between the two lines below, paste it inside "items": [ ],
+  // remove the /* */ around it, and change the values. Separate entries with a comma.
+  // Put images in site/projects/assets/. Saving rebuilds while `npm run dev` runs.
+
+  "items": [
+  ]
+
+  /* ---------- COPY FROM HERE ----------
+    {
+      "id": "governed-rag-blueprint",          // unique, lowercase-with-dashes
+      "title": "Governed RAG on a lakehouse",
+      "kind": "Blueprint",                     // Blueprint, Build or Prototype
+      "summary": "The problem and what the blueprint decides, in one or two sentences.",
+      "date": "2026-12",                       // "YYYY-MM" or "YYYY-MM-DD"
+
+      "image": "assets/governed-rag.png",      // optional: diagram or screenshot, about 1600x900
+      "imageAlt": "Ingest, index, orchestrate and evaluate layers",
+      "tags": ["Databricks", "Unity Catalog", "MCP"],
+
+      // Where the card links (optional, pick one or neither):
+      "link": "https://github.com/JUANITOss/governed-rag",   // repo or write-up
+      "caseStudy": "governed-rag",             // or the "id" of a case study, if there is no link
+
+      "featured": true,                        // optional: show on the home page (two at most)
+      "draft": false                           // optional: true hides it from the site
+    }
+  ---------- TO HERE ---------- */
+}

@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "npx --yes serve@14 site -l 5500",
-    "i18n:check": "node tools/i18n-check.mjs"
+    "dev": "node tools/dev.mjs",
+    "build": "node tools/build.mjs",
+    "check": "node tools/build.mjs --check"
   }
 }
