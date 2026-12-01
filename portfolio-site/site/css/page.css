@@ -724,3 +724,10 @@ h1, h2 { overflow-wrap: break-word; }
   .more span { font-size: 1.15em; color: var(--page); }
   .more:active { background: var(--ink); border-color: var(--ink); transform: scale(0.97); }
 }
+
+/* Home page: hovering the name first swaps to a grey "Back to Home"; the teal
+   fill starts only once the swap has landed (240ms). The delay sits on the
+   hover state, so leaving still reverses at once. */
+@media (hover: hover) and (pointer: fine) {
+  .nav__brand:not(.nav__brand--away):hover .brand__alt::after { transition-delay: 240ms; }
+}
