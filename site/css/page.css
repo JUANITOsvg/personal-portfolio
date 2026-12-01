@@ -1,0 +1,733 @@
+/* ============================================================
+   PAGE LAYOUT
+   Normal document scroll, no panels. Built only from the tokens
+   and components in global.css; this file sets the pages' own
+   blocks: hero portrait, capability strip, entry cards, empty
+   states, case-study and video blocks, contact band.
+   ============================================================ */
+
+.page > section { padding-block: 9.5rem; }
+.page > section + section:not(.cta-band) { padding-top: 0; }
+.page .panel__head { margin-bottom: 4.5rem; }
+
+/* Heading left, lead right, on the 12-column grid */
+.split-head {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 1.5rem;
+  row-gap: 1rem;
+  align-items: start;
+  margin-bottom: 4.5rem;
+}
+.split-head h2 { grid-column: 1 / span 6; max-width: 18ch; }
+.split-head .lead { grid-column: 7 / -1; padding-top: 0.45em; }
+.split-head__link { grid-column: 7 / -1; justify-self: start; }
+
+/* Text link with a drawn underline */
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  font-size: var(--label-size);
+  font-weight: 500;
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--ink);
+  background: linear-gradient(var(--accent), var(--accent)) 0 calc(100% - 0.5rem) / 100% 1px no-repeat;
+}
+.more span { transition: transform 220ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .more:hover span { transform: translateX(0.25rem); }
+}
+
+/* ---------- Home hero: words left, portrait melting into the ground ---------- */
+.intro-top {
+  position: relative;
+  overflow: hidden;
+  padding-top: calc(var(--nav-h) + 5.5rem) !important;
+  padding-bottom: 9.5rem !important;
+}
+.intro-top__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 1.5rem;
+  align-items: center;
+  min-height: min(34rem, calc(100svh - var(--nav-h) - 16rem));
+}
+.intro-top__words {
+  position: relative;
+  z-index: 2;
+  grid-column: 1 / span 7;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+.intro-top:not(:has(.portrait)) .intro-top__words { grid-column: 1 / span 8; }
+.intro-top .hero__h1 { max-width: 17ch; font-size: clamp(2.75rem, 5.2vw, 4.5rem); }
+.intro-top__lead {
+  font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 46ch;
+}
+
+/* Portrait: the whole photo, uncropped and unblurred, standing on the
+   capability strip's top rule. Grey, multiplied onto the limestone so a
+   light background disappears into the page. */
+.portrait {
+  grid-column: 8 / -1;
+  align-self: stretch;
+  position: relative;
+  margin: 0;
+  margin-bottom: -6rem;      /* reach down to the .caps rule (its margin-top) */
+  min-height: 30rem;
+  mix-blend-mode: multiply;  /* on the figure, so the entrance animation can't isolate it */
+}
+.portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: grayscale(1) sepia(0.08) contrast(1.02);
+}
+
+/* Capability strip under the hero */
+.caps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 6rem;
+  border-top: 1px solid var(--line-strong);
+}
+.caps li { padding: 1.25rem 1.5rem 0 0; }
+.caps li + li { padding-left: 1.5rem; border-left: 1px solid var(--line); }
+.caps__label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.caps__text { font-size: 0.9375rem; line-height: 1.5; color: var(--ink); max-width: 24ch; }
+
+/* ---------- Short items on rules ---------- */
+.fit {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+.fit--4 { grid-template-columns: repeat(4, 1fr); }
+.fit__item {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-strong);
+}
+.fit__title { margin-bottom: 0.75rem; max-width: 20ch; }
+.fit__item p { color: var(--text-secondary); font-size: 1rem; line-height: 1.6; }
+
+/* ---------- Sub-page header ---------- */
+.sub-top {
+  padding-top: calc(var(--nav-h) + 5.5rem) !important;
+  padding-bottom: 7rem !important;
+}
+.sub-top .eyebrow { margin-bottom: 1.25rem; }
+.sub-top h1 { font-size: clamp(2.5rem, 4.6vw, 3.75rem); max-width: 16ch; margin-bottom: 1.25rem; }
+.sub-top .lead { max-width: 52ch; }
+
+/* ---------- Entry cards: projects, case studies, videos ---------- */
+.entries {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+.entries:empty { display: none; }
+.entry {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid var(--accent);
+  background: var(--surface);
+  transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+}
+.entry__link { display: flex; flex-direction: column; flex: 1; gap: 0.875rem; padding: 1.75rem; }
+.entry__media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+.entry__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms var(--ease-out); }
+.entry__kind {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.entry__title { max-width: 26ch; }
+.entry__text { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.6; }
+.entry .tags { margin-top: auto; padding-top: 0.5rem; }
+@media (hover: hover) and (pointer: fine) {
+  .entry:has(a:hover) { transform: translateY(-2px); box-shadow: 0 0.75rem 1.5rem -1rem rgba(21, 25, 27, 0.35); }
+  .entry:has(a:hover) .entry__media img { transform: scale(1.025); }
+}
+
+/* Empty state: says what is coming, fakes nothing.
+   It hides itself once its list holds an entry. */
+.empty {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 1.5rem;
+  row-gap: 1rem;
+  padding: 2rem 0;
+  border-block: 1px solid var(--line-strong);
+}
+.entries:not(:empty) + .empty { display: none; }
+.empty__label {
+  grid-column: 1 / span 3;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.empty__label::before {
+  content: '';
+  width: 0.375rem;
+  height: 0.375rem;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px var(--accent);
+  transform: translateY(-0.1em);
+}
+.empty__text { grid-column: 4 / -1; color: var(--ink); font-size: 1rem; line-height: 1.6; }
+
+/* ---------- Video essays ---------- */
+.video__frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
+}
+.video__frame iframe, .video__frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.video__body { display: flex; flex-direction: column; gap: 0.625rem; padding: 1.5rem 1.75rem 1.75rem; }
+
+/* ---------- Case study page ---------- */
+.cs-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--line-strong);
+}
+.cs-facts > div { padding: 1rem 1.5rem 0 0; }
+.cs-facts > div + div { padding-left: 1.5rem; border-left: 1px solid var(--line); }
+.cs-facts dt, .adr__meta, .phase__when {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.cs-facts dd { margin-top: 0.375rem; font-size: 0.9375rem; }
+
+.cs-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.cs-table th {
+  padding: 0 1rem 0.75rem 0;
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--line-strong);
+}
+.cs-table td { padding: 1rem 1rem 1rem 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+.cs-table tr.is-pick td:first-child { box-shadow: inset 3px 0 0 var(--accent); padding-left: 0.875rem; }
+.cs-scroll { overflow-x: auto; }
+
+.phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.phase { padding-top: 1.25rem; border-top: 1px solid var(--line-strong); }
+.phase h3 { margin: 0.5rem 0 0.75rem; }
+.phase p { color: var(--text-secondary); font-size: 0.9375rem; }
+
+.cs-figure { margin: 0; background: var(--surface); border-top: 2px solid var(--accent); }
+.cs-figure img { width: 100%; height: auto; }
+
+.adrs { border-top: 1px solid var(--line-strong); }
+.adr { display: grid; grid-template-columns: 8rem 1fr; gap: 1.5rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
+.adr h3 { font-size: 1.0625rem; margin-bottom: 0.375rem; }
+.adr p { color: var(--text-secondary); font-size: 0.9375rem; }
+
+/* ---------- Work rows (experience page) ---------- */
+.work { border-top: 1px solid var(--line-strong); }
+.work__item {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 1.5rem;
+  row-gap: 1.25rem;
+  padding-block: 2.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.work__meta { grid-column: 1 / span 2; }
+.work__when {
+  padding-top: 0.35em;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.work__body { grid-column: 3 / span 7; display: flex; flex-direction: column; gap: 1rem; }
+.work__title { max-width: 32ch; }
+.work__body > p { color: var(--text-secondary); line-height: 1.7; }
+.work__stack { grid-column: 10 / -1; align-content: flex-start; padding-top: 0.25rem; }
+
+.edu {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  max-width: none;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+.edu strong {
+  margin-right: 1rem;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+/* ---------- Credentials ---------- */
+.creds__side h2 { max-width: 14ch; }
+
+/* ---------- Contact page: ruled rows, label left ---------- */
+.reach { border-top: 1px solid var(--line-strong); max-width: 52rem; }
+.reach__row {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  min-height: 4.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.reach dt {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.reach dd { font-size: clamp(1.0625rem, 1.5vw, 1.25rem); color: var(--ink); }
+.reach a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  background: linear-gradient(var(--accent), var(--accent)) 0 calc(100% - 0.55rem) / 0 1px no-repeat;
+  transition: background-size 260ms var(--ease-out), color 180ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .reach a:hover { background-size: 100% 1px; color: var(--accent-text); }
+}
+
+/* Slim footer: one line under the graphite band */
+/* Same look as the nav bar at rest: opaque cream, faint top-light, one hairline edge */
+.footer--slim {
+  padding-block: 1rem;
+  background: linear-gradient(180deg, #F3F1EC 0%, #F0EEE7 100%);
+  box-shadow: inset 0 1px 0 rgba(21, 25, 27, 0.08);
+}
+.footer--slim .footer__glare { display: none; }
+.footer--slim .footer__bottom { margin-block: 0; padding: 0; border: 0; }
+.footer--slim .footer__top-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .caps { grid-template-columns: repeat(2, 1fr); }
+  .caps li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .caps li:nth-child(n + 3) { margin-top: 1.25rem; border-top: 1px solid var(--line); }
+  .fit--4, .cs-facts { grid-template-columns: repeat(2, 1fr); row-gap: 2rem; }
+  .cs-facts > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .work__body { grid-column: 3 / -1; }
+  .work__stack { grid-column: 3 / -1; padding-top: 0; }
+  .creds__side, .cert-cards { grid-column: 1 / -1; }
+}
+
+@media (max-width: 900px) {
+  .intro-top__grid { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
+  .portrait { display: none; } /* phones and the stacked tablet layout: words only */
+  .split-head h2, .split-head .lead, .split-head__link { grid-column: 1 / -1; }
+  .split-head .lead { padding-top: 0; }
+  .fit, .phases { grid-template-columns: 1fr; gap: 2.5rem; }
+  .entries { grid-template-columns: 1fr; }
+  .empty__label, .empty__text { grid-column: 1 / -1; }
+  .adr { grid-template-columns: 1fr; gap: 0.5rem; }
+  .reach__row { grid-template-columns: 1fr; gap: 0; padding-block: 0.875rem; }
+}
+
+@media (max-width: 640px) {
+  .page > section { padding-block: 6rem; }
+  .intro-top, .sub-top { padding-top: calc(var(--nav-h) + 3rem) !important; padding-bottom: 5.5rem !important; }
+  .caps, .fit--4, .cs-facts { grid-template-columns: 1fr; margin-top: 3rem; }
+  .fit--4 { margin-top: 0; }
+  .caps li, .caps li + li, .caps li:nth-child(3),
+  .cs-facts > div, .cs-facts > div + div {
+    margin-top: 0;
+    padding: 1rem 0;
+    border-left: 0;
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .caps__text { max-width: none; }
+  .entry__link, .video__body { padding: 1.375rem; }
+  .work__item { display: block; padding-block: 2rem; }
+  .work__meta { margin-bottom: 0.75rem; }
+  .work__stack { margin-top: 1.25rem; }
+  .edu strong { display: block; margin-bottom: 0.375rem; }
+}
+
+/* Short pages: the footer sits at the bottom of the window, not mid-screen */
+body { min-height: 100svh; display: flex; flex-direction: column; }
+body > main { flex: 1 0 auto; }
+
+/* ============================================================
+   SECTION GROUNDS — alternate limestone and stone, full width,
+   so each section reads as its own band. The numbered rulers
+   are dropped: the ground change does the separating.
+   ============================================================ */
+.page > section + section:not(.cta-band) { padding-top: 9.5rem; }
+/* Alternate bands: paper. Three layers: a fixed grain on the band itself,
+   then construction lines split in two, diagonals (::after) and arcs
+   (::before), which drift at different rates as the band crosses the
+   screen, the way NieR's menu linework slides behind the UI. Every other
+   band is mirrored. Opaque, so the body's line grid stops at the edge. */
+.page > section:nth-of-type(even) {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background-color: #F0EEE7;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08  0 0 0 0 0.09  0 0 0 0 0.10  0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(180deg, #F3F1EC 0%, #F0EEE7 100%);
+  background-size: 13.75rem 13.75rem, 100% 100%;
+  box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line);
+}
+.page > section:nth-of-type(even)::before,
+.page > section:nth-of-type(even)::after {
+  content: '';
+  position: absolute;
+  inset: -12% -6%;
+  z-index: -1;
+  pointer-events: none;
+}
+.page > section:nth-of-type(even)::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%2315191B' stroke-opacity='0.11' stroke-width='1' vector-effect='non-scaling-stroke'%3E%3Ccircle cx='1290' cy='930' r='430'/%3E%3Ccircle cx='1290' cy='930' r='446' stroke-opacity='0.06'/%3E%3Ccircle cx='110' cy='-90' r='300'/%3E%3C/g%3E%3C/svg%3E") center / cover no-repeat; }
+.page > section:nth-of-type(even)::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%2315191B' stroke-opacity='0.11' stroke-width='1' vector-effect='non-scaling-stroke'%3E%3Cpath d='M640 -200 L1340 1100'/%3E%3Cpath d='M700 -200 L1400 1100'/%3E%3Cpath d='M1000 -200 L1700 1100' stroke-opacity='0.06'/%3E%3C/g%3E%3C/svg%3E") center / cover no-repeat; }
+.page > section:nth-of-type(4n)::before,
+.page > section:nth-of-type(4n)::after { scale: -1 1; }
+
+.page > section.paper-live::before,
+.page > section.paper-live::after { display: none; }
+
+/* Live linework (mounted by site.js): an inline SVG per band. Groups are
+   moved with transform only, smoothed toward the scroll position. */
+.paper {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.page > section:nth-of-type(4n) .paper { scale: -1 1; }
+.paper g { transform-box: view-box; will-change: transform; }
+
+.page .panel__head { display: none; }
+
+@media (max-width: 640px) {
+  .page > section + section:not(.cta-band) { padding-top: 6rem; }
+}
+
+/* ============================================================
+   RAIL — one hairline, fill drawn on the same line, both centred
+   on the square nodes (overrides the older dashed track)
+   ============================================================ */
+.rail { --node: 0.5625rem; }
+/* One element draws the whole line: teal above the progress point, grey
+   below, then a single dash mask over both. Grey and teal can never sit
+   apart because they are the same pixels. */
+@property --rail-p { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+.rail__track {
+  right: calc(var(--node) / 2 - 0.5px);
+  width: 1px;
+  background: linear-gradient(to bottom,
+    var(--rail-on) 0, var(--rail-on) var(--rail-p),
+    var(--rail-dim) var(--rail-p), var(--rail-dim) 100%);
+  /* Two mask layers, unioned: solid down to the progress point, dashes for
+     the whole length. Travelled = one continuous teal line; ahead = dashes. */
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0, #000 var(--rail-p), transparent var(--rail-p)),
+    repeating-linear-gradient(to bottom, #000 0 2px, transparent 2px 6px);
+          mask-image:
+    linear-gradient(to bottom, #000 0, #000 var(--rail-p), transparent var(--rail-p)),
+    repeating-linear-gradient(to bottom, #000 0 2px, transparent 2px 6px);
+  -webkit-mask-composite: source-over;
+          mask-composite: add;
+}
+.rail__node { width: var(--node); height: var(--node); }
+.rail a[aria-current] .rail__node { box-shadow: inset 0 0 0 1px var(--rail-on); }
+
+/* ============================================================
+   BRAND SWAP — hover or focus: "Juan Suazo" slides up and out,
+   "Back to Home" rises in. Transitions (not keyframes) so a quick
+   in-out retargets instead of restarting. 240ms, strong ease-out.
+   ============================================================ */
+.brand__swap {
+  display: inline-grid;
+  overflow: hidden;
+  padding-block: 0.2em;
+  margin-block: -0.2em;
+}
+.brand__swap > * {
+  grid-area: 1 / 1;
+  transition: transform 240ms var(--ease-out), opacity 200ms ease, color 160ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav__brand:hover .brand__alt { color: var(--accent-text); }
+}
+.nav__brand:focus-visible .brand__alt { color: var(--accent-text); }
+.brand__alt {
+  font-family: var(--display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  transform: translateY(110%);
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav__brand:hover .brand__name { transform: translateY(-110%); opacity: 0; }
+  .nav__brand:hover .brand__alt { transform: translateY(0); opacity: 1; }
+}
+.nav__brand:focus-visible .brand__name { transform: translateY(-110%); opacity: 0; }
+.nav__brand:focus-visible .brand__alt { transform: translateY(0); opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Same swap as a crossfade: no movement */
+  .brand__swap > * { transition: opacity 200ms ease; }
+  .brand__alt,
+  .nav__brand:hover .brand__name,
+  .nav__brand:focus-visible .brand__name { transform: none; }
+}
+
+/* Off the home page the brand reads "Back to Home". Arriving from home
+   (html.from-home, set in the head before paint) it plays the swap once;
+   otherwise it simply sits in its end state. Keyframes are fine here:
+   it runs once per page load and is never re-triggered. */
+.nav__brand--away .brand__name { transform: translateY(-110%); opacity: 0; }
+.nav__brand--away .brand__alt { transform: none; opacity: 1; }
+.from-home .nav__brand--away .brand__name { animation: brandOut 320ms var(--ease-out) 450ms backwards; }
+.from-home .nav__brand--away .brand__alt { animation: brandIn 320ms var(--ease-out) 450ms backwards; }
+/* "backwards", not "both": once the swap ends the animation lets go and the
+   text sits on the same static rule as a direct visit, so "Back to Home"
+   renders in exactly the same place either way (a held final frame keeps
+   its own compositor layer, which lands on a different sub-pixel). */
+@keyframes brandOut {
+  from { transform: none; opacity: 1; }
+  to { transform: translateY(-110%); opacity: 0; }
+}
+@keyframes brandIn {
+  from { transform: translateY(110%); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .from-home .nav__brand--away .brand__name { animation-name: brandFadeOut; }
+  .from-home .nav__brand--away .brand__alt { animation-name: brandFadeIn; }
+}
+@keyframes brandFadeOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: none; } }
+@keyframes brandFadeIn { from { opacity: 0; transform: none; } to { opacity: 1; transform: none; } }
+
+/* ============================================================
+   RAIL — motion pass
+   - fill follows scroll natively (scroll-driven animation); site.js
+     only writes it where that is unsupported
+   - passed sections keep a teal outline, the current one is filled
+   - entering a section announces its label for a moment
+   - nodes press in on click; hover reveal gated to fine pointers
+   ============================================================ */
+.rail__node {
+  transition: transform 200ms var(--ease-out), background-color 200ms ease, box-shadow 200ms ease;
+}
+.rail a.is-past .rail__node { box-shadow: inset 0 0 0 1px var(--rail-on); }
+.rail a[aria-current] .rail__node { transform: scale(1.3); }
+.rail a:active .rail__node { transform: scale(0.85); transition-duration: 120ms; }
+
+.rail__label { transition: opacity 180ms ease, transform 240ms var(--ease-out); }
+/* Labels show on hover (mouse only), on keyboard focus, and briefly on arrival */
+.rail a:hover .rail__label { opacity: 0; transform: translateX(0.375rem); }
+.rail:hover a[aria-current] .rail__label { opacity: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .rail a:hover .rail__label,
+  .rail:hover a[aria-current]:hover .rail__label { opacity: 1; transform: none; }
+}
+.rail a:focus-visible .rail__label,
+.rail a.is-announce .rail__label,
+.rail a[aria-current].is-announce:not(:hover):not(:focus-visible) .rail__label { opacity: 1; transform: none; }
+
+@supports (animation-timeline: scroll()) {
+  .rail__track {
+    animation: railProgress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes railProgress {
+  from { --rail-p: 0%; }
+  to   { --rail-p: 100%; }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .rail a[aria-current] .rail__node,
+  .rail a:active .rail__node { transform: none; }
+  .rail__label,
+  .rail a.is-announce .rail__label,
+  .rail a:focus-visible .rail__label { transform: none; }
+}
+
+/* ============================================================
+   ORBIT MAP — after Destiny's orbit map. Rings draw in once, then
+   tick ring, dashed ring, arc segments and the marker each turn at
+   their own speed (linear: constant motion). Spinning pauses while
+   the band is off screen; reduced motion shows the finished drawing.
+   ============================================================ */
+.paper .spin { transform-box: view-box; animation: orbitSpin 140s linear infinite; animation-play-state: paused; }
+.paper.is-on .spin { animation-play-state: running; }
+.paper .spin--ticks    { animation-duration: 180s; }
+.paper .spin--dash     { animation-duration: 120s; animation-direction: reverse; }
+.paper .spin--arcs     { animation-duration: 70s; }
+.paper .spin--dash-rev { animation-duration: 150s; animation-direction: reverse; }
+@keyframes orbitSpin { to { rotate: 360deg; } }
+
+/* Ring draw-in: each circle has pathLength=1, so one dash of length 1 */
+.paper .draw circle { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.paper.is-drawn .draw circle { stroke-dashoffset: 0; transition: stroke-dashoffset 1600ms var(--ease-out); }
+.paper.is-drawn .draw circle:nth-child(2) { transition-delay: 140ms; }
+.paper.is-drawn .draw circle:nth-child(3) { transition-delay: 280ms; }
+/* Arcs, ticks and marker fade up behind the rings */
+.paper .spin { opacity: 0; transition: opacity 900ms ease 500ms; }
+.paper.is-drawn .spin { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .paper .spin { animation: none; opacity: 1; transition: none; }
+  .paper .draw circle { stroke-dashoffset: 0; transition: none; }
+}
+
+/* ============================================================
+   BACK TO HOME — teal fills the text left to right on hover and
+   leaves to the right, like the buttons' ink-fill. A teal copy of the
+   text sits on top behind a mask: the mask's anchor switches sides
+   instantly (like the buttons' transform-origin) while its width
+   animates, so it enters from the left and exits to the right.
+   ============================================================ */
+.brand__alt { position: relative; }
+.brand__alt::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: var(--accent-text);
+  -webkit-mask-image: linear-gradient(#000, #000);
+          mask-image: linear-gradient(#000, #000);
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-position: right center;
+          mask-position: right center;
+  -webkit-mask-size: 0% 100%;
+          mask-size: 0% 100%;
+  transition: -webkit-mask-size 260ms var(--ease-out), mask-size 260ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav__brand:hover .brand__alt { color: var(--text-secondary); }
+  .nav__brand:hover .brand__alt::after {
+    -webkit-mask-position: left center;
+            mask-position: left center;
+    -webkit-mask-size: 100% 100%;
+            mask-size: 100% 100%;
+  }
+}
+.nav__brand:focus-visible .brand__alt { color: var(--text-secondary); }
+.nav__brand:focus-visible .brand__alt::after {
+  -webkit-mask-position: left center;
+          mask-position: left center;
+  -webkit-mask-size: 100% 100%;
+          mask-size: 100% 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand__alt::after { transition: opacity 160ms ease; opacity: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+  .nav__brand:hover .brand__alt::after,
+  .nav__brand:focus-visible .brand__alt::after { opacity: 1; }
+}
+
+/* ============================================================
+   MOBILE PASS
+   ============================================================ */
+/* Headings wrap rather than overflow on narrow screens */
+h1, h2 { overflow-wrap: break-word; }
+
+@media (max-width: 900px) {
+  /* The brand stays "Juan Suazo" on every page: no swap, no arrival animation */
+  .nav__brand--away .brand__name,
+  .from-home .nav__brand--away .brand__name { transform: none; opacity: 1; animation: none; }
+  .nav__brand--away .brand__alt,
+  .from-home .nav__brand--away .brand__alt { transform: translateY(110%); opacity: 0; animation: none; }
+}
+
+@media (max-width: 640px) {
+  /* Footer: centred, stacked */
+  .footer--slim .footer__bottom {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+    text-align: center;
+  }
+
+  /* "→" links take the primary button's look: solid teal, light text,
+     graphite on press (same colours and press scale as .btn--primary) */
+  .more {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 3rem;
+    padding-inline: 1.25rem;
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    color: var(--page);
+    font-size: 0.7812rem;
+    letter-spacing: 0.14em;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms var(--ease-out);
+  }
+  .more span { font-size: 1.15em; color: var(--page); }
+  .more:active { background: var(--ink); border-color: var(--ink); transform: scale(0.97); }
+}
+
+/* Home page: hovering the name first swaps to a grey "Back to Home"; the teal
+   fill starts only once the swap has landed (240ms). The delay sits on the
+   hover state, so leaving still reverses at once. */
+@media (hover: hover) and (pointer: fine) {
+  .nav__brand:not(.nav__brand--away):hover .brand__alt::after { transition-delay: 240ms; }
+}
