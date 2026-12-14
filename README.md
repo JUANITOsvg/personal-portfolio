@@ -1,15 +1,13 @@
-# Juan Suazo — sites
+# Juan Suazo — portfolio
 
 | Folder | What | Stack | Dev URL |
 | --- | --- | --- | --- |
 | `portfolio-site/` | Live portfolio ("Field Report" design). Deployed to Netlify. | Static HTML/CSS/JS in `site/` | http://localhost:5500 |
-| `zelda-site/` | Earlier "Navigator" (Zelda-calibrated) build. Archived. | Astro 6 | http://localhost:4321 |
 
 ## Dev
 
 ```bash
-npm --prefix zelda-site install          # first time only
-npm --prefix zelda-site run dev & npm --prefix portfolio-site run dev
+npm --prefix portfolio-site run dev
 ```
 
 ## Deploy (portfolio-site)

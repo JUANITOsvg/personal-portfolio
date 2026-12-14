@@ -105,6 +105,19 @@
                plain light background works best). The CSS turns it grey and stands it on the
                capability strip's line. Desktop only. Without the file the figure removes itself. -->
           <figure class="portrait" data-enter="2">
+            <!-- Teal orbit behind the photo, in the orbit-map style of the section bands.
+                 The rotate(-45) makes the rings start drawing from the top right. -->
+            <svg class="portrait__orbit" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+              <g fill="none" stroke="currentColor">
+                <circle class="orbit-draw" cx="200" cy="200" transform="rotate(-45 200 200)" r="150" stroke-opacity=".55" pathLength="1"/>
+                <circle class="orbit-draw" cx="200" cy="200" transform="rotate(-45 200 200)" r="158" stroke-opacity=".3" pathLength="1"/>
+                <circle class="orbit-spin orbit-spin--ticks" cx="200" cy="200" r="170" stroke-width="6" stroke-opacity=".35" pathLength="120" stroke-dasharray=".06 .94"/>
+                <circle class="orbit-spin orbit-spin--dash" cx="200" cy="200" r="182" stroke-opacity=".5" stroke-dasharray="1.5 6"/>
+                <g class="orbit-spin orbit-spin--arcs">
+                  <circle cx="200" cy="200" r="194" stroke-width="2.5" stroke-opacity=".7" pathLength="360" stroke-dasharray="32 58 12 26 38 194"/>
+                </g>
+              </g>
+            </svg>
             <picture>
               <!-- Hidden below 901px: a 1px stand-in there, so phones never download the photo -->
               <source media="(max-width: 900px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
