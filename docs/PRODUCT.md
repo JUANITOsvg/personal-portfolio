@@ -33,7 +33,7 @@ Juan is based in Buenos Aires (GMT-3), works with US teams daily in English (C1+
 ## Capabilities and Constraints
 
 - Static HTML/CSS — no framework, no JavaScript build step, no CMS
-- Netlify form handling (`data-netlify="true"`) for the contact form; redirects to `thanks.html` on success
+- Host-independent static files: `site/` is served as-is by any static host, no host config or form service; contact is email + resume
 - Google Fonts: Cormorant Garamond (display) + DM Sans (body)
 - Five content pages: index, about, services, case-studies, contact; plus thanks.html (post-submit)
 - Resume PDF linked from footer and about page at `../public/Juan-Suazo-Verger-Resume.pdf`

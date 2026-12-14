@@ -300,7 +300,9 @@ const projects = load('projects', 'projects.json', ['id', 'title', 'summary', 'd
 const cases = load('case-studies', 'case-studies.json', ['id', 'title', 'summary', 'date']);
 const caseIds = new Set(cases.map((c) => c.id));
 
-for (const f of readdirSync(ROOT).filter((f) => f.endsWith('.html'))) set(f, 'nav', nav(f));
+// Old-URL redirect stubs (meta refresh, kept host-independent): no nav to fill.
+const REDIRECT_STUBS = new Set(['services.html', 'about.html', 'thanks.html']);
+for (const f of readdirSync(ROOT).filter((f) => f.endsWith('.html') && !REDIRECT_STUBS.has(f))) set(f, 'nav', nav(f));
 set('index.html', 'videos-featured', list(featured(videos).map((v) => videoCard(v))));
 set('index.html', 'projects-featured', list(featured(projects).map((p) => projectCard(p, '', caseIds))));
 set('index.html', 'case-studies-featured', list(featured(cases).map((c) => caseCard(c))));

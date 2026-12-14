@@ -16,8 +16,8 @@ site/case-studies/case-studies.json  site/case-studies/assets/
 3. Run `npm run dev` (it rebuilds on save) or `npm run build`.
 
 The build writes the cards into the list page and the home page, and one page per
-case study (`site/case-studies/<id>.html`). Netlify runs the same build on deploy, so
-a forgotten build still publishes correctly. `npm run check` validates without
+case study (`site/case-studies/<id>.html`). The built pages are committed, so
+always run the build before committing; any static host serves `site/` as-is. `npm run check` validates without
 writing. A bad entry (missing field, missing file, duplicate id) stops the build and
 says which entry and why; nothing is half-written.
 
